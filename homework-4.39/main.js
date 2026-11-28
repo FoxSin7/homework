@@ -7,7 +7,15 @@ const user = {
   },
 };
 
-console.log(user);
+for (const key in user) {
+  if (key === "hobbys") {
+    for (const hobbyKey in user[key]) {
+      console.log(user[key][hobbyKey]);
+    }
+  } else {
+    console.log(user[key]);
+  }
+}
 
 function isEmpty(object) {
   for (const key in object) {
@@ -21,7 +29,7 @@ console.log(isEmpty(user));
 const task = { title: 1, description: 32, isCompleted: "hello" };
 
 function cloneAndModify(object, modifications) {
-  const x = { ...modifications, ...object };
+  const x = { ...object, ...modifications};
   return x;
 }
 
